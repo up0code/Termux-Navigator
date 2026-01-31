@@ -1,0 +1,61 @@
+
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "A group of related terminal commands.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "icon": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "icon"]
+    },
+    "Command": {
+      "title": "Command",
+      "description": "A specific terminal command with usage details.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "title": { "type": "string" },
+        "command": { "type": "string" },
+        "description": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "syntax": { "type": "string" },
+        "examples": { "type": "array", "items": { "type": "string" } },
+        "warning": { "type": "string" },
+        "related": { "type": "string" }
+      },
+      "required": ["title", "command", "categoryId"]
+    },
+    "Log": {
+      "title": "Activity Log",
+      "description": "Tracking admin actions.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "user": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": "#/backend/entities/Category",
+      "description": "Collection of command categories."
+    },
+    "/commands/{commandId}": {
+      "schema": "#/backend/entities/Command",
+      "description": "Flat collection of all commands."
+    },
+    "/logs/{logId}": {
+      "schema": "#/backend/entities/Log",
+      "description": "Activity audit logs."
+    }
+  }
+}
